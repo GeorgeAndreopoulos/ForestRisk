@@ -5,49 +5,87 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Σύνδεση | ForestRisk</title>
   <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; background: #edf3ed; color: #193426; font-family: Arial, sans-serif; }
-    main { width: min(900px, 100%); }
-    header { text-align: center; margin-bottom: 24px; }
-    h1 { margin: 0; color: #174d35; font-size: 34px; }
-    header p { color: #587060; }
-    .layout { display: grid; grid-template-columns: 1.1fr .9fr; gap: 20px; }
-    section, aside { background: #fff; border: 1px solid #d4e1d6; border-radius: 14px; padding: 28px; box-shadow: 0 8px 24px #214b2a14; }
-    h2 { margin-top: 0; color: #174d35; }
-    label { display: block; margin: 16px 0 7px; font-weight: bold; }
-    input { width: 100%; padding: 12px; border: 1px solid #9fb4a2; border-radius: 6px; font: inherit; }
-    button { width: 100%; margin-top: 22px; padding: 12px; border: 0; border-radius: 6px; background: #216047; color: white; font: inherit; font-weight: bold; cursor: pointer; }
-    button:hover { background: #174d35; }
-    .message { min-height: 20px; color: #a52f24; font-size: 14px; }
-    .account { padding: 12px 0; border-top: 1px solid #d4e1d6; }
-    .account strong { color: #174d35; }
-    code { display: block; margin-top: 5px; color: #40584a; font-size: 13px; line-height: 1.65; }
-    @media (max-width: 680px) { .layout { grid-template-columns: 1fr; } section, aside { padding: 22px; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: #222; font: 17px/1.55 "Segoe UI", Arial, sans-serif; }
+a { color: #1d5c3f; }
+header, main, footer { max-width: 900px; margin: 0 auto; padding: 20px 24px; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 32px; border-bottom: 2px solid #1d5c3f; }
+.brand { color: #222; font-weight: bold; text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px; }
+nav .current { color: #222; font-weight: bold; text-decoration: none; }
+main { padding-top: 32px; padding-bottom: 56px; }
+h1 { margin: 0 0 8px; font-size: 30px; line-height: 1.25; }
+h2 { margin: 32px 0 8px; font-size: 21px; line-height: 1.3; }
+p { margin: 0 0 16px; max-width: 68ch; }
+.note { color: #595959; font-size: 14px; }
+label { display: block; margin-bottom: 4px; font-weight: bold; }
+input, textarea { display: block; width: 100%; padding: 9px 10px; font: inherit; color: inherit; background: #fff; border: 1px solid #767676; border-radius: 3px; }
+textarea { min-height: 280px; resize: vertical; }
+.field { margin-bottom: 20px; }
+.search { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; max-width: 560px; margin: 24px 0 10px; }
+.search .field { flex: 1 1 260px; margin: 0; }
+.button { display: inline-block; padding: 9px 18px; font: inherit; color: #fff; background: #1d5c3f; border: 1px solid #1d5c3f; border-radius: 3px; text-decoration: none; cursor: pointer; }
+.button:hover { background: #134430; }
+.secondary { color: #1d5c3f; background: #fff; }
+.secondary:hover { background: #eef3f0; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 28px; }
+:focus-visible { outline: 3px solid #b86e00; outline-offset: 2px; }
+.table-wrap { overflow-x: auto; margin: 24px 0; }
+table { border-collapse: collapse; }
+.wide { width: 100%; }
+caption { padding-bottom: 10px; color: #595959; font-size: 14px; text-align: left; }
+th, td { padding: 9px 24px 9px 0; border-bottom: 1px solid #ccc; text-align: left; vertical-align: top; }
+thead th { border-bottom: 2px solid #222; }
+tbody th { font-weight: normal; }
+.number { text-align: right; white-space: nowrap; }
+.main-value td, .main-value th { font-weight: bold; }
+article { max-width: 68ch; }
+.preview { max-width: none; margin-top: 24px; padding: 24px; border: 1px solid #999; }
+.preview h2 { margin-top: 0; }
+.login { max-width: 360px; }
+@media (max-width: 600px) {
+  h1 { font-size: 25px; }
+  th, td { padding-right: 16px; }
+}
   </style>
 </head>
 <body>
+  <header>
+    <a class="brand" href="index.html">ForestRisk</a>
+  </header>
   <main>
-    <header><h1>ForestRisk</h1><p>Σύστημα ενημέρωσης και πρόληψης δασικών πυρκαγιών</p></header>
-    <div class="layout">
-      <section>
-        <h2>Σύνδεση</h2>
-        <form action="index.html">
-          <label for="username">Όνομα χρήστη</label>
-          <input id="username" type="text" autocomplete="username" required>
-          <label for="password">Κωδικός πρόσβασης</label>
-          <input id="password" type="password" autocomplete="current-password" required>
-          <button type="submit">Σύνδεση</button>
-        </form>
-        <p class="message">Στατικό πρωτότυπο: η φόρμα δεν ελέγχει τα στοιχεία σύνδεσης.</p>
-      </section>
-      <aside>
-        <h2>Δοκιμαστικοί λογαριασμοί</h2>
-        <div class="account"><strong>Πολίτης</strong><code>citizen / Citizen2026!</code></div>
-        <div class="account"><strong>Πυροσβέστης</strong><code>fireman / Fireman2026!</code></div>
-        <div class="account"><strong>Συγγραφέας</strong><code>author / Author2026!</code></div>
-        <div class="account"><strong>Διαχειριστής</strong><code>admin / Admin2026!</code></div>
-      </aside>
+    <h1>Σύνδεση</h1>
+    <p>Σύστημα ενημέρωσης και πρόληψης δασικών πυρκαγιών</p>
+    <form class="login" action="index.html">
+      <div class="field">
+        <label for="username">Όνομα χρήστη</label>
+        <input id="username" type="text" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="password">Κωδικός πρόσβασης</label>
+        <input id="password" type="password" autocomplete="current-password" required>
+      </div>
+      <button class="button" type="submit">Σύνδεση</button>
+    </form>
+    <h2>Δοκιμαστικοί λογαριασμοί</h2>
+    <p class="note">Η φόρμα δεν ελέγχει τα στοιχεία σύνδεσης.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Ρόλος</th><th scope="col">Όνομα χρήστη</th><th scope="col">Κωδικός</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Πολίτης</th><td>citizen</td><td>Citizen2026!</td></tr>
+          <tr><th scope="row">Πυροσβέστης</th><td>fireman</td><td>Fireman2026!</td></tr>
+          <tr><th scope="row">Συγγραφέας</th><td>author</td><td>Author2026!</td></tr>
+          <tr><th scope="row">Διαχειριστής</th><td>admin</td><td>Admin2026!</td></tr>
+        </tbody>
+      </table>
     </div>
   </main>
+  <footer class="note">
+    <p>Στατικό πρωτότυπο. Όλα τα στοιχεία είναι ενδεικτικά και δεν αποτελούν πραγματικές προβλέψεις ή δημοσιεύσεις.</p>
+    <p>Ομαδική εργασία στο μάθημα Ανάπτυξη και Αρχιτεκτονικές Πληροφοριακών Συστημάτων</p>
+  </footer>
 </body>
 </html>

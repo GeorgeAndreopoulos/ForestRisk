@@ -6,99 +6,79 @@
   <title>Σύγκριση δεδομένων δασών | Πρόβλεψη δασικών πυρκαγιών</title>
   <style>
 * { box-sizing: border-box; }
-body { margin: 0; background: #f4f6f1; color: #23382e; font-family: Arial, sans-serif; line-height: 1.6; }
-a { color: #205f43; }
-header { background: #173f2c; color: white; }
-.header-inner, main, footer { max-width: 1120px; margin: auto; padding: 24px; }
-.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
-.brand { color: white; text-decoration: none; font-size: 20px; font-weight: bold; }
-.brand small { display: block; color: #c1d5c7; font-size: 12px; font-weight: normal; }
-nav { display: flex; flex-wrap: wrap; gap: 8px; }
-nav a { color: #e2ece5; padding: 8px 12px; border-radius: 6px; text-decoration: none; font-size: 14px; }
-nav a:hover, nav .current { background: #315c43; color: white; }
-main { min-height: 70vh; padding-top: 40px; }
-h1 { margin: 8px 0; font-size: 34px; line-height: 1.25; }
-h2 { margin: 0 0 12px; font-size: 23px; }
-h3 { margin: 0 0 8px; font-size: 18px; }
-p { margin: 8px 0 16px; }
-.eyebrow { font-size: 12px; font-weight: bold; color: #4a6b56; }
-.lead { max-width: 760px; color: #536459; margin-bottom: 28px; }
-.demo { background: #fff5dc; border: 1px solid #e9d8a6; color: #655027; padding: 12px 16px; border-radius: 8px; margin: 24px 0; font-size: 14px; }
-.panel, .card { background: white; border: 1px solid #dbe3da; border-radius: 10px; padding: 24px; }
-.panel { margin: 20px 0; }
-.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 18px 0; }
-.search-row, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
-.search-row { align-items: end; }
-.search-row .field { flex: 1; margin: 0; }
+body { margin: 0; background: #fff; color: #222; font: 17px/1.55 "Segoe UI", Arial, sans-serif; }
+a { color: #1d5c3f; }
+header, main, footer { max-width: 900px; margin: 0 auto; padding: 20px 24px; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 32px; border-bottom: 2px solid #1d5c3f; }
+.brand { color: #222; font-weight: bold; text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px; }
+nav .current { color: #222; font-weight: bold; text-decoration: none; }
+main { padding-top: 32px; padding-bottom: 56px; }
+h1 { margin: 0 0 8px; font-size: 30px; line-height: 1.25; }
+h2 { margin: 32px 0 8px; font-size: 21px; line-height: 1.3; }
+p { margin: 0 0 16px; max-width: 68ch; }
+.note { color: #595959; font-size: 14px; }
+label { display: block; margin-bottom: 4px; font-weight: bold; }
+input, textarea { display: block; width: 100%; padding: 9px 10px; font: inherit; color: inherit; background: #fff; border: 1px solid #767676; border-radius: 3px; }
+textarea { min-height: 280px; resize: vertical; }
 .field { margin-bottom: 20px; }
-label { display: block; margin-bottom: 6px; font-weight: bold; }
-input, textarea { font: inherit; width: 100%; padding: 11px 12px; color: #23382e; background: white; border: 1px solid #a6b8aa; border-radius: 6px; }
-textarea { min-height: 260px; resize: vertical; }
-.button { display: inline-block; background: #216047; color: white; padding: 11px 18px; border: 1px solid #216047; border-radius: 6px; text-decoration: none; font-weight: bold; }
-.button:hover { background: #174c37; }
-.secondary { background: white; color: #216047; }
-.secondary:hover { background: #edf4ee; }
-:focus-visible { outline: 3px solid #cb8c26; outline-offset: 3px; }
-.meta, .help { color: #627166; font-size: 14px; }
-.help { margin-top: 12px; }
-.tag { display: inline-block; background: #edf3ec; color: #45634c; padding: 3px 10px; border-radius: 20px; font-size: 13px; margin-bottom: 10px; }
-.value { font-size: 42px; font-weight: bold; color: #216047; margin: 10px 0; }
-.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 20px 0; }
-.stats strong { display: block; font-size: 28px; color: #216047; }
-.table-wrap { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-caption { text-align: left; margin-bottom: 12px; color: #627166; }
-th { background: #edf3ec; text-align: left; }
-th, td { padding: 14px 12px; border-bottom: 1px solid #dbe3da; white-space: nowrap; }
-.article-panel { max-width: 800px; }
-footer { border-top: 1px solid #dbe3da; font-size: 13px; color: #627166; }
-@media (max-width: 700px) {
-  .header-inner, main, footer { padding: 20px; }
-  nav { gap: 2px; }
-  nav a { padding: 8px; font-size: 13px; }
-  h1 { font-size: 28px; }
-  .grid, .stats { grid-template-columns: 1fr; }
-  .search-row { flex-direction: column; align-items: stretch; }
-  .panel, .card { padding: 18px; }
+.search { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; max-width: 560px; margin: 24px 0 10px; }
+.search .field { flex: 1 1 260px; margin: 0; }
+.button { display: inline-block; padding: 9px 18px; font: inherit; color: #fff; background: #1d5c3f; border: 1px solid #1d5c3f; border-radius: 3px; text-decoration: none; cursor: pointer; }
+.button:hover { background: #134430; }
+.secondary { color: #1d5c3f; background: #fff; }
+.secondary:hover { background: #eef3f0; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 28px; }
+:focus-visible { outline: 3px solid #b86e00; outline-offset: 2px; }
+.table-wrap { overflow-x: auto; margin: 24px 0; }
+table { border-collapse: collapse; }
+.wide { width: 100%; }
+caption { padding-bottom: 10px; color: #595959; font-size: 14px; text-align: left; }
+th, td { padding: 9px 24px 9px 0; border-bottom: 1px solid #ccc; text-align: left; vertical-align: top; }
+thead th { border-bottom: 2px solid #222; }
+tbody th { font-weight: normal; }
+.number { text-align: right; white-space: nowrap; }
+.main-value td, .main-value th { font-weight: bold; }
+article { max-width: 68ch; }
+.preview { max-width: none; margin-top: 24px; padding: 24px; border: 1px solid #999; }
+.preview h2 { margin-top: 0; }
+.login { max-width: 360px; }
+@media (max-width: 600px) {
+  h1 { font-size: 25px; }
+  th, td { padding-right: 16px; }
 }
   </style>
 </head>
 <body>
   <header>
-    <div class="header-inner">
-      <a class="brand" href="index.html">Πρόβλεψη δασικών πυρκαγιών<small>ΕΝΗΜΕΡΩΣΗ ΚΑΙ ΠΡΟΛΗΨΗ</small></a>
-      <nav aria-label="Κύρια πλοήγηση">
-        <a href="index.html">Αναζήτηση δάσους</a>
-        <a href="read-article.html">Blog</a>
-        <a href="write-article.html">Νέο άρθρο</a>
-        <a href="advanced-data.html" class="current" aria-current="page">Προηγμένα δεδομένα</a>
-      </nav>
-    </div>
+    <a class="brand" href="index.html">Πρόβλεψη δασικών πυρκαγιών</a>
+    <nav aria-label="Κύρια πλοήγηση">
+      <a href="index.html">Αναζήτηση δάσους</a>
+      <a href="read-article.html">Blog</a>
+      <a href="write-article.html">Νέο άρθρο</a>
+      <a href="advanced-data.html" class="current" aria-current="page">Προηγμένα δεδομένα</a>
+    </nav>
   </header>
   <main>
-    <div class="eyebrow">Προβολή φορέα</div>
     <h1>Σύγκριση δεδομένων δασών</h1>
-    <p class="lead">Ενδεικτικά στοιχεία για την Πυροσβεστική και τους αρμόδιους φορείς, ταξινομημένα κατά φθίνουσα πιθανότητα.</p>
-    <p class="demo">Στατικό πρωτότυπο πλοήγησης. Όλα τα στοιχεία είναι ενδεικτικά και δεν αποτελούν πραγματικές προβλέψεις ή δημοσιεύσεις.</p>
-    <div class="stats">
-      <div class="card">Δάση στο παράδειγμα<strong>2</strong></div>
-      <div class="card">Υψηλότερη εκτίμηση<strong>62%</strong></div>
-      <div class="card">Ορίζοντας σεναρίου<strong>24 ώρες</strong></div>
-    </div>
-    <section class="panel table-wrap" aria-label="Πίνακας προηγμένων δεδομένων" tabindex="0">
-      <table>
+    <p>Ενδεικτικά στοιχεία για την Πυροσβεστική και τους αρμόδιους φορείς. Τα δύο δάση ταξινομούνται από την υψηλότερη στη χαμηλότερη πιθανότητα πυρκαγιάς για το επόμενο 24ωρο.</p>
+    <section class="table-wrap" aria-label="Πίνακας προηγμένων δεδομένων" tabindex="0">
+      <table class="wide">
         <caption>Υποθετικά δεδομένα για την ίδια περίοδο. Οι τιμές δεν προορίζονται για επιχειρησιακές αποφάσεις.</caption>
         <thead>
-          <tr><th scope="col">Δάσος</th><th scope="col">Περιφέρεια</th><th scope="col">Πιθανότητα</th><th scope="col">Θερμοκρασία</th><th scope="col">Υγρασία</th><th scope="col">Άνεμος</th></tr>
+          <tr><th scope="col">Δάσος</th><th scope="col">Περιφέρεια</th><th scope="col" class="number">Πιθανότητα</th><th scope="col" class="number">Θερμοκρασία</th><th scope="col" class="number">Υγρασία</th><th scope="col" class="number">Άνεμος</th></tr>
         </thead>
         <tbody>
-          <tr><th scope="row"><a href="forest-attica.html" aria-label="Πευκόδασος Αττικής">Πευκόδασος</a></th><td>Αττική</td><td>62%</td><td>34 °C</td><td>24%</td><td>28 km/h</td></tr>
-          <tr><th scope="row"><a href="forest-peloponnese.html" aria-label="Πευκόδασος Πελοποννήσου">Πευκόδασος</a></th><td>Πελοπόννησος</td><td>38%</td><td>30 °C</td><td>41%</td><td>16 km/h</td></tr>
+          <tr><th scope="row"><a href="forest-attica.html" aria-label="Πευκόδασος Αττικής">Πευκόδασος</a></th><td>Αττική</td><td class="number">62%</td><td class="number">34 °C</td><td class="number">24%</td><td class="number">28 km/h</td></tr>
+          <tr><th scope="row"><a href="forest-peloponnese.html" aria-label="Πευκόδασος Πελοποννήσου">Πευκόδασος</a></th><td>Πελοπόννησος</td><td class="number">38%</td><td class="number">30 °C</td><td class="number">41%</td><td class="number">16 km/h</td></tr>
         </tbody>
       </table>
     </section>
-    <a href="index.html">← Επιστροφή στην αναζήτηση</a>
+    <p><a href="index.html">Επιστροφή στην αναζήτηση</a></p>
   </main>
-  <footer>Ομαδική εργασία · Ανάπτυξη και Αρχιτεκτονικές Πληροφοριακών Συστημάτων</footer>
+  <footer class="note">
+    <p>Στατικό πρωτότυπο, προβολή φορέα. Όλα τα στοιχεία είναι ενδεικτικά και δεν αποτελούν πραγματικές προβλέψεις ή δημοσιεύσεις.</p>
+    <p>Ομαδική εργασία στο μάθημα Ανάπτυξη και Αρχιτεκτονικές Πληροφοριακών Συστημάτων</p>
+  </footer>
 </body>
 </html>
