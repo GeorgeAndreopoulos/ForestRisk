@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee" version="4.0">
+  <display-name>ForestRisk</display-name>
+  <servlet>
+    <servlet-name>BlogServlet</servlet-name>
+    <servlet-class>forestrisk.BlogServlet</servlet-class>
+  </servlet>
+  <servlet>
+    <servlet-name>ArticleServlet</servlet-name>
+    <servlet-class>forestrisk.ArticleServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>BlogServlet</servlet-name>
+    <url-pattern>/blog</url-pattern>
+  </servlet-mapping>
+  <servlet-mapping>
+    <servlet-name>ArticleServlet</servlet-name>
+    <url-pattern>/article</url-pattern>
+  </servlet-mapping>
+  <welcome-file-list><welcome-file>index.html</welcome-file></welcome-file-list>
+</web-app>

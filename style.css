@@ -1,0 +1,20 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: #222; font: 17px/1.55 "Segoe UI", Arial, sans-serif; }
+a { color: #1d5c3f; }
+header, main, footer { max-width: 900px; margin: 0 auto; padding: 20px 24px; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 32px; border-bottom: 2px solid #1d5c3f; }
+.brand { color: #222; font-weight: bold; text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px; }
+nav .current { color: #222; font-weight: bold; text-decoration: none; }
+main { padding-top: 32px; padding-bottom: 56px; }
+h1 { margin: 0 0 8px; font-size: 30px; line-height: 1.25; }
+h2 { margin: 32px 0 8px; font-size: 21px; line-height: 1.3; }
+p { margin: 0 0 16px; max-width: 68ch; }
+.note { color: #595959; font-size: 14px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 28px; }
+:focus-visible { outline: 3px solid #b86e00; outline-offset: 2px; }
+article { max-width: 68ch; }
+.text { white-space: pre-line; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  h1 { font-size: 25px; }
+}
