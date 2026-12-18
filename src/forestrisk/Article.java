@@ -29,11 +29,11 @@ public final class Article {
 
     private static Connection connect() throws SQLException {
         Properties db = new Properties();
-        try (InputStream file = Article.class.getResourceAsStream("/db.properties")) {
-            if (file == null) throw new SQLException("WEB-INF/classes/db.properties is missing.");
+        try (InputStream file = Article.class.getResourceAsStream("/.env")) {
+            if (file == null) throw new SQLException("WEB-INF/classes/.env is missing.");
             db.load(file);
         } catch (IOException ex) {
-            throw new SQLException("Could not read db.properties.", ex);
+            throw new SQLException("Could not read .env.", ex);
         }
         try {
             Class.forName("com.mysql.jdbc.Driver");

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee" version="4.0">
+<web-app xmlns="http://java.sun.com/xml/ns/javaee" version="2.5">
   <display-name>ForestRisk</display-name>
   <servlet>
     <servlet-name>BlogServlet</servlet-name>
@@ -12,10 +12,11 @@
   <servlet-mapping>
     <servlet-name>BlogServlet</servlet-name>
     <url-pattern>/blog</url-pattern>
+    <url-pattern>/ForestRisk/blog</url-pattern>
   </servlet-mapping>
   <servlet-mapping>
     <servlet-name>ArticleServlet</servlet-name>
     <url-pattern>/article</url-pattern>
+    <url-pattern>/ForestRisk/article</url-pattern>
   </servlet-mapping>
-  <welcome-file-list><welcome-file>index.html</welcome-file></welcome-file-list>
 </web-app>

@@ -1,2 +1,2 @@
 WEB-INF/lib/
-WEB-INF/classes/db.properties
+.env

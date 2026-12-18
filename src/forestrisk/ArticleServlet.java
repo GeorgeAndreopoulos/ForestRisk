@@ -34,6 +34,7 @@ public final class ArticleServlet extends HttpServlet {
         } catch (SQLException ex) {
             log("Article database operation failed", ex);
             response.setStatus(503);
+            request.setAttribute("retry", true);
             request.setAttribute("error", "Η βιβλιοθήκη άρθρων δεν είναι διαθέσιμη. Δοκιμάστε ξανά αργότερα.");
         }
         request.getRequestDispatcher(view).forward(request, response);

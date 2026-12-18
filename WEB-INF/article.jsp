@@ -31,7 +31,7 @@ Article a = (Article) request.getAttribute("article");
   <main>
 <% if (error != null) { %>
     <h1 role="alert"><%= escape(error) %></h1>
-<% if (response.getStatus() == 503) { %>
+<% if (request.getAttribute("retry") != null) { %>
     <p><a href="article?id=<%= request.getAttribute("articleId") %>">Νέα προσπάθεια</a></p>
 <% } %>
 <% } else { %>
