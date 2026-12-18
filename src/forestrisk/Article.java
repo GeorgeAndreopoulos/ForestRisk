@@ -1,9 +1,12 @@
 package forestrisk;
 
+import java.io.IOException;
+import java.io.InputStream;
 import java.sql.*;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Properties;
 
 public final class Article {
     private final int article_id;
@@ -25,16 +28,20 @@ public final class Article {
     public LocalDateTime getDateOfPublication() { return date_of_publication; }
 
     private static Connection connect() throws SQLException {
-        String url = System.getenv("FR_DB_URL");
-        if (url == null || !url.startsWith("jdbc:mysql:")) {
-            throw new SQLException("Set FR_DB_URL to a MySQL JDBC URL.");
+        Properties db = new Properties();
+        try (InputStream file = Article.class.getResourceAsStream("/db.properties")) {
+            if (file == null) throw new SQLException("WEB-INF/classes/db.properties is missing.");
+            db.load(file);
+        } catch (IOException ex) {
+            throw new SQLException("Could not read db.properties.", ex);
         }
         try {
             Class.forName("com.mysql.jdbc.Driver");
         } catch (ClassNotFoundException ex) {
             throw new SQLException("MySQL Connector/J is missing.", ex);
         }
-        return DriverManager.getConnection(url, System.getenv("FR_DB_USER"), System.getenv("FR_DB_PASSWORD"));
+        return DriverManager.getConnection(
+            db.getProperty("DB_URL"), db.getProperty("DB_USER"), db.getProperty("DB_PASSWORD"));
     }
 
     private static final String FROM =
