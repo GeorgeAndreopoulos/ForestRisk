@@ -17,5 +17,5 @@
     <servlet-name>ArticleServlet</servlet-name>
     <url-pattern>/article</url-pattern>
   </servlet-mapping>
-  <welcome-file-list><welcome-file>blog</welcome-file></welcome-file-list>
+  <welcome-file-list><welcome-file>index.html</welcome-file></welcome-file-list>
 </web-app>

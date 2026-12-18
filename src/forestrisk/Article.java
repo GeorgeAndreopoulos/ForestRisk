@@ -24,6 +24,19 @@ public final class Article {
     public String getAuthorUsername() { return author_username; }
     public LocalDateTime getDateOfPublication() { return date_of_publication; }
 
+    private static Connection connect() throws SQLException {
+        String url = System.getenv("FR_DB_URL");
+        if (url == null || !url.startsWith("jdbc:mysql:")) {
+            throw new SQLException("Set FR_DB_URL to a MySQL JDBC URL.");
+        }
+        try {
+            Class.forName("com.mysql.jdbc.Driver");
+        } catch (ClassNotFoundException ex) {
+            throw new SQLException("MySQL Connector/J is missing.", ex);
+        }
+        return DriverManager.getConnection(url, System.getenv("FR_DB_USER"), System.getenv("FR_DB_PASSWORD"));
+    }
+
     private static final String FROM =
         " FROM articles a JOIN authors au ON a.AUTHOR_ID = au.USER_ID "
       + "JOIN users u ON au.USER_ID = u.USER_ID "
@@ -33,7 +46,7 @@ public final class Article {
         List<Article> list = new ArrayList<>();
         String sql = "SELECT a.ARTICLE_ID, a.TITLE, NULL AS CONTENT, a.DATE_OF_PUBLICATION, u.USERNAME"
                    + FROM + "ORDER BY a.DATE_OF_PUBLICATION DESC, a.ARTICLE_ID DESC";
-        try (Connection db = DB.getConnection();
+        try (Connection db = connect();
              PreparedStatement stmt = db.prepareStatement(sql);
              ResultSet rows = stmt.executeQuery()) {
             while (rows.next()) list.add(new Article(rows));
@@ -44,7 +57,7 @@ public final class Article {
     public static Article open_article(int articleId, Integer userId) throws SQLException {
         String sql = "SELECT a.ARTICLE_ID, a.TITLE, a.CONTENT, a.DATE_OF_PUBLICATION, u.USERNAME"
                    + FROM + "AND a.ARTICLE_ID = ?";
-        try (Connection db = DB.getConnection()) {
+        try (Connection db = connect()) {
             Article article;
             try (PreparedStatement stmt = db.prepareStatement(sql)) {
                 stmt.setInt(1, articleId);
